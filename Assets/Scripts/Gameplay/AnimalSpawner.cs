@@ -7,6 +7,8 @@ using Random = UnityEngine.Random;
 
 public class AnimalSpawner : MonoBehaviour
 {
+    [SerializeField] private GameManager gameManager;
+
     [SerializeField] private float spawnInterval = 3f;
     [SerializeField] private GameObject animalPrefab;
 
@@ -53,6 +55,7 @@ public class AnimalSpawner : MonoBehaviour
         {
             if (animal.Equals(a))
             {
+                gameManager.ReduceScore(animal.gameObject.GetComponent<Animal>().ScoreReduceAmount());
                 a.SetActive(false);
                 listAnimals.Remove(a);
                 a.GetComponent<Animal>().OnDestroy -= RemoveAnimal;
