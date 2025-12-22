@@ -10,12 +10,17 @@ public class AnimalSpawner : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     [SerializeField] private float spawnInterval = 3f;
-    [SerializeField] private GameObject animalPrefab;
+    [SerializeField] private List<GameObject> listAnimalPrefab;
 
     [SerializeField] private List<Transform> spawnPoints;
     [SerializeField] private List<GameObject> listAnimals;
 
     private float _interval;
+
+    private void Awake()
+    {
+        listAnimals.Clear();
+    }
 
     private void Start()
     {
@@ -26,10 +31,9 @@ public class AnimalSpawner : MonoBehaviour
     {
         if (Time.time > _interval)
         {
-            Debug.Log(Time.time);
+            int choosenAnimalIndex = Random.Range(0, listAnimalPrefab.Count);
             _interval += spawnInterval;
-            Debug.Log("Spawn Interval: " + spawnInterval);
-            InstantiateAnimal(animalPrefab);
+            InstantiateAnimal(listAnimalPrefab[choosenAnimalIndex]);
         }
     }
 

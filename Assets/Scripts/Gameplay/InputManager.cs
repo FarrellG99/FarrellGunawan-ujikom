@@ -29,4 +29,9 @@ public class InputManager : MonoBehaviour
             Time.timeScale = 0;
         }
     }
+
+    public void Retry()
+    {
+        SceneManager.LoadScene("Gameplay");
+    }
 }
