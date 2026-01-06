@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 
 public class InputManager : MonoBehaviour
 {
+    [SerializeField] private PlayerMovement PlayerMovement;
+
     [SerializeField] private GameObject pausePanel;
 
     private bool _isPaused = false;
@@ -27,6 +29,21 @@ public class InputManager : MonoBehaviour
             pausePanel.SetActive(true);
             _isPaused = true;
             Time.timeScale = 0;
+        }
+
+        if (Input.GetKey(KeyCode.A))
+        {
+            PlayerMovement.MoveLeft();
+        }
+
+        if (Input.GetKey(KeyCode.D))
+        {
+            PlayerMovement.MoveRight();
+        }
+
+        if (Input.GetKey(KeyCode.Mouse0))
+        {
+            PlayerMovement.ShootForward();
         }
     }
 
